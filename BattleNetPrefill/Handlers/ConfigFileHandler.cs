@@ -3,10 +3,12 @@
     public class ConfigFileHandler
     {
         private readonly CdnRequestManager _cdnRequestManager;
+        private readonly IAnsiConsole _ansiConsole;
 
-        public ConfigFileHandler(CdnRequestManager cdnRequestManager)
+        public ConfigFileHandler(CdnRequestManager cdnRequestManager, IAnsiConsole ansiConsole)
         {
             _cdnRequestManager = cdnRequestManager;
+            _ansiConsole = ansiConsole;
         }
 
         public async Task<CDNConfigFile> GetCdnConfigAsync(VersionsEntry targetVersion)

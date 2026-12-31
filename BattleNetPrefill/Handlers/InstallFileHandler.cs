@@ -6,10 +6,12 @@
     public class InstallFileHandler
     {
         private readonly CdnRequestManager _cdnRequestManager;
+        private readonly IAnsiConsole _ansiConsole;
 
-        public InstallFileHandler(CdnRequestManager cdnRequestManager)
+        public InstallFileHandler(CdnRequestManager cdnRequestManager, IAnsiConsole ansiConsole)
         {
             _cdnRequestManager = cdnRequestManager;
+            _ansiConsole = ansiConsole;
         }
 
         /// <summary>
@@ -24,6 +26,7 @@
         /// <returns></returns>
         public async Task HandleInstallFileAsync(BuildConfigFile buildConfig, ArchiveIndexHandler archiveIndexHandler, CDNConfigFile cdnConfigFile)
         {
+            var timer = Stopwatch.StartNew();
             InstallFile installFile = await ParseInstallFileAsync(buildConfig);
 
             List<InstallFileEntry> filtered = installFile.entries
@@ -61,6 +64,8 @@
                 var upperByteRange = ((int)e.offset + (int)e.size - 1);
                 MD5Hash archiveIndexKey = cdnConfigFile.archives[e.index].hashIdMd5;
                 _cdnRequestManager.QueueRequest(RootFolder.data, archiveIndexKey, (int)e.offset, upperByteRange);
+
+                _ansiConsole.LogMarkupVerbose("Parsed install file", timer);
             }
         }
 

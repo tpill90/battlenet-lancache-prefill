@@ -12,11 +12,13 @@
     public class DownloadFileHandler
     {
         private readonly CdnRequestManager _cdnRequestManager;
+        private readonly IAnsiConsole _ansiConsole;
         private DownloadFile _downloadFile;
 
-        public DownloadFileHandler(CdnRequestManager cdnRequestManager)
+        public DownloadFileHandler(CdnRequestManager cdnRequestManager, IAnsiConsole ansiConsole)
         {
             _cdnRequestManager = cdnRequestManager;
+            _ansiConsole = ansiConsole;
         }
 
         /// <summary>
@@ -105,6 +107,7 @@
         /// </summary>
         public async Task HandleDownloadFileAsync(ArchiveIndexHandler archiveIndexHandler, CDNConfigFile cdnConfigFile, TactProduct targetProduct)
         {
+            var timer = Stopwatch.StartNew();
             Dictionary<MD5Hash, IndexEntry> unarchivedFileIndex = await IndexParser.ParseIndexAsync(_cdnRequestManager, RootFolder.data, cdnConfigFile.fileIndex);
 
             var tagsToUse = DetermineTagsToUse(targetProduct);
@@ -147,6 +150,8 @@
                 uint upperByteRange = (e.offset + e.size - 1);
                 _cdnRequestManager.QueueRequest(RootFolder.data, archiveIndexKey, startBytes, upperByteRange);
             }
+
+            _ansiConsole.LogMarkupVerbose("Parsed download file", timer);
         }
 
         /// <summary>

@@ -51,6 +51,7 @@
         /// </summary>
         public async Task BuildArchiveIndexesAsync(CDNConfigFile cdnConfig, StatusContext ctx)
         {
+            var timer = Stopwatch.StartNew();
             _statusContext = ctx;
 
             // This default performs well for most TactProducts.
@@ -86,6 +87,8 @@
             {
                 _indexDictionaries.Add(await task);
             }
+
+            _ansiConsole.LogMarkupVerbose("Built archive indexes", timer);
         }
 
         private async Task<Dictionary<MD5Hash, ArchiveIndexEntry>> ProcessArchiveAsync(CDNConfigFile cdnConfig, int start, int finish)

@@ -47,9 +47,9 @@
 
             // Initializing classes, now that we have our CDN info loaded
             using var cdnRequestManager = new CdnRequestManager(_ansiConsole);
-            var downloadFileHandler = new DownloadFileHandler(cdnRequestManager);
-            var configFileHandler = new ConfigFileHandler(cdnRequestManager);
-            var installFileHandler = new InstallFileHandler(cdnRequestManager);
+            var downloadFileHandler = new DownloadFileHandler(cdnRequestManager, _ansiConsole);
+            var configFileHandler = new ConfigFileHandler(cdnRequestManager, _ansiConsole);
+            var installFileHandler = new InstallFileHandler(cdnRequestManager, _ansiConsole);
             var archiveIndexHandler = new ArchiveIndexHandler(_ansiConsole, cdnRequestManager, product);
             var patchLoader = new PatchLoader(cdnRequestManager);
             await cdnRequestManager.InitializeAsync(product);
