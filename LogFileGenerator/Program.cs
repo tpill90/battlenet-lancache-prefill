@@ -1,24 +1,29 @@
 ﻿namespace LogFileGenerator
 {
-    //TODO BnetInstaller doesn't seem to work anymore.  Check out https://github.com/redact7/bnetinstaller or update https://github.com/barncastle/Battle.Net-Installer
+    //TODO This fork seems to work https://github.com/xCortlandx/Battle.Net-Installer/tree/master
     public static class Program
     {
         private static readonly CdnRequestManager CdnRequestManager = new CdnRequestManager(AnsiConsole.Console);
         private static readonly ConfigFileHandler ConfigFileHandler = new ConfigFileHandler(CdnRequestManager);
 
-        private static string RootInstallDir = @"C:\BattleNet";
-        private static readonly string BnetInstallerPath = Path.Combine(Path.GetTempPath(), "BattleNet-Installer.exe");
+        private static string RootInstallDir = @"E:\BattleNet";
+        private static readonly string BnetInstallerPath = @"C:\Users\Tim\Desktop\Battle.Net-Installer\BNetInstaller\publish\BNetInstaller.exe";
 
         // These need to be manually installed via Battle.Net because they have multiple options for their install
         private static readonly List<TactProduct> ManualInstallProducts = new List<TactProduct>
         {
-            TactProduct.Starcraft1, TactProduct.Starcraft2, TactProduct.Overwatch2, TactProduct.WorldOfWarcraft, TactProduct.WowClassic, TactProduct.WowClassicEra
+            TactProduct.Starcraft1, TactProduct.Starcraft2, TactProduct.WorldOfWarcraft, TactProduct.WowClassic, TactProduct.WowClassicEra
         };
 
         // These are the products that we'll make sure are up to date
-        private static List<TactProduct> ProductsToCheck = new List<TactProduct>
+        private static readonly List<TactProduct> ProductsToCheck = new List<TactProduct>
         {
-            TactProduct.Starcraft1, TactProduct.Starcraft2, TactProduct.Overwatch2, TactProduct.WorldOfWarcraft, TactProduct.WowClassic, TactProduct.WowClassicEra
+            TactProduct.Starcraft1,
+            TactProduct.Starcraft2,
+            TactProduct.Overwatch2,
+            TactProduct.WorldOfWarcraft,
+            TactProduct.WowClassic,
+            TactProduct.WowClassicEra
         };
 
         public static void Main()
@@ -113,7 +118,8 @@
                 Directory.CreateDirectory(installPath);
             }
 
-            var process = Process.Start(new ProcessStartInfo(BnetInstallerPath, @$"--prod {product.ProductCode} --lang enus --dir {installPath}"));
+            // TODO need to include the --uid on each product.  Listed under Agent product https://wowdev.wiki/TACT#Products
+            var process = Process.Start(new ProcessStartInfo(BnetInstallerPath, @$"--prod {product.ProductCode} --uid prometheus --lang enus --dir {installPath}"));
             process.WaitForExit();
 
             AnsiConsole.MarkupLine("Installing done!");

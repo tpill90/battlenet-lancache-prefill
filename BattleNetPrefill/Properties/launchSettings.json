@@ -2,7 +2,7 @@
   "profiles": {
     "Prefill Test Products - No Download": {
       "commandName": "Project",
-      "commandLineArgs": "prefill -p s1 s2 pro wow wow_classic wow_classic_era --no-download --verbose"
+      "commandLineArgs": "prefill -p s1 s2 pro wow  --no-download --force --verbose"
     },
     "Prefill Test Products": {
       "commandName": "Project",
@@ -26,7 +26,7 @@
     },
     "Prefill WOW - Compare Requests": {
       "commandName": "Project",
-      "commandLineArgs": "prefill -p wow --compare-requests --no-download --force"
+      "commandLineArgs": "prefill -p s1 --compare-requests --no-download --force"
     },
     "Select Apps": {
       "commandName": "Project",
