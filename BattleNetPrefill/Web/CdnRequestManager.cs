@@ -1,4 +1,6 @@
-﻿namespace BattleNetPrefill.Web
+﻿using System.Buffers;
+
+namespace BattleNetPrefill.Web
 {
     public sealed class CdnRequestManager : IDisposable
     {
@@ -273,8 +275,11 @@
             await using Stream responseStream = await responseMessage.Content.ReadAsStreamAsync(cts.Token);
             responseMessage.EnsureSuccessStatusCode();
 
+            //var buffer = ArrayPool<byte>.Shared.Rent(DownloadBufferSize);
+            //ArrayPool<byte>.Shared.Return(buffer);
+
             // Don't save the data anywhere, so we don't have to waste time writing it to disk.
-            var buffer = new byte[4096];
+            var buffer = new byte[1_000_000];
             while (await responseStream.ReadAsync(buffer, cts.Token) != 0)
             {
             }

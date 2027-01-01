@@ -6,7 +6,7 @@
     },
     "Prefill Test Products": {
       "commandName": "Project",
-      "commandLineArgs": "prefill -p s1 s2 pro wow wow_classic wow_classic_era --verbose"
+      "commandLineArgs": "prefill -p s1 s2 pro wow wow_classic --force --verbose"
     },
     "Prefill Single": {
       "commandName": "Project",
