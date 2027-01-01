@@ -1,5 +1,6 @@
 ﻿namespace BattleNetPrefill
 {
+    // TODO measure CPU time and clock cycles on linux as well.
     public static class Program
     {
         private const string Description = "Automatically fills a Lancache with games from Battle.Net, so that subsequent downloads will be \n" +

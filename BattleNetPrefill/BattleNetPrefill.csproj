@@ -17,6 +17,12 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+
+    <!-- Uses less CPU than .NET's own thread pool while downloading.  Seems to improve performance pretty significantly -->
+    <UseWindowsThreadPool>true</UseWindowsThreadPool>
+
+    <!-- TODO play around with this some more in combination with publish ready to run -->
+    <!--<TieredCompilationQuickJit>false</TieredCompilationQuickJit>-->
   </PropertyGroup>
 
   <!-- Publish Settings -->

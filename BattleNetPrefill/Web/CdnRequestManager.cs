@@ -252,6 +252,8 @@ namespace BattleNetPrefill.Web
             return await Task.FromResult(byteArray);
         }
 
+        private const int DownloadBufferSize = 256 * 1024;
+
         //TODO comment the difference
         private async Task DownloadRequestAsync(Request request, bool forceRecache = false)
         {
@@ -275,13 +277,17 @@ namespace BattleNetPrefill.Web
             await using Stream responseStream = await responseMessage.Content.ReadAsStreamAsync(cts.Token);
             responseMessage.EnsureSuccessStatusCode();
 
-            //var buffer = ArrayPool<byte>.Shared.Rent(DownloadBufferSize);
-            //ArrayPool<byte>.Shared.Return(buffer);
-
-            // Don't save the data anywhere, so we don't have to waste time writing it to disk.
-            var buffer = new byte[1_000_000];
-            while (await responseStream.ReadAsync(buffer, cts.Token) != 0)
+            var buffer = ArrayPool<byte>.Shared.Rent(DownloadBufferSize);
+            try
             {
+                // Don't save the data anywhere, so we don't have to waste time writing it to disk.
+                while (await responseStream.ReadAsync(buffer, cts.Token) != 0)
+                {
+                }
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
             }
         }
 
